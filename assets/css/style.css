@@ -334,6 +334,12 @@ body.home .site-header:not(.is-fixed) .topbar { border-color: rgba(23, 23, 27, 0
 .page-title .container { position: relative; }
 .page-title h1 { margin: 0; font: 200 clamp(36px, 4.4vw, 64px)/1.08 var(--font-title); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
 .page-title.is-small h1 { font-size: clamp(32px, 3.6vw, 52px); }
+/* Booking page: short title band and small gap, so the form is visible without scrolling (C23) */
+.page-title.is-compact { padding-top: calc(var(--header-h) + var(--topbar-h) + 40px); padding-bottom: 30px; }
+.page-title.is-compact .title-divider { margin-top: 16px; }
+.page-title.is-compact + .section { padding-top: 32px; }
+.page-title.is-compact + .section .book-panel.is-form { padding-top: 36px; }
+.page-title.is-compact + .section .booking-head { margin-bottom: 26px; }
 .title-divider { display: flex; justify-content: center; align-items: center; margin-top: 24px; color: var(--gold); }
 .title-divider::before, .title-divider::after { content: ""; width: 56px; height: 1px; background: var(--gold); }
 .title-divider svg { margin: 0 14px; width: 14px; height: 14px; fill: currentColor; }
