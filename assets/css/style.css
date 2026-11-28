@@ -745,6 +745,9 @@ html.js .reveal.in-view { opacity: 1; transform: none; }
   .price-table tbody tr.price-group th { padding-left: 18px; font-size: 10.5px; letter-spacing: 0.16em; }
   .route-table tbody th:not([colspan]) { font-size: 16px; }
   .route-meta { font-size: 12.5px; }
+  .sm-hide { display: none; }
+  .route-table thead th:not(:first-child), .route-table tbody td { padding-left: 6px; padding-right: 14px; }
+  .route-table tbody td { font-size: 17px; }
   .route-facts strong { font-size: 22px; }
   .route-facts > div { padding: 22px 14px 24px; }
   .price-cta.route-cta a { flex: 1 1 100%; }
