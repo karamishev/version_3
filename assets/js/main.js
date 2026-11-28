@@ -1,4 +1,4 @@
-/* VIP Transfer Sofia - small vanilla JS: mobile menu, sticky header, slider, car gallery, card photo slider, scroll reveal, booking form */
+/* VIP Transfer Sofia - small vanilla JS: mobile menu, sticky header, home slideshow, car gallery, card photo slider, scroll reveal, booking form */
 (function () {
   "use strict";
 
@@ -36,38 +36,57 @@
     onScroll();
   }
 
-  /* ---- Home slider (arrows + bullets, no autoplay, like the original) ---- */
-  var slider = document.querySelector(".slider");
-  if (slider) {
-    var slides = slider.querySelectorAll(".slide");
-    var bulletBox = slider.querySelector(".slider-bullets");
-    var current = 0;
-    var bullets = [];
-    slides.forEach(function (_, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("aria-label", "Slide " + (i + 1));
-      b.addEventListener("click", function () { show(i); });
-      bulletBox.appendChild(b);
-      bullets.push(b);
-    });
-    var show = function (n) {
-      current = (n + slides.length) % slides.length;
-      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === current); });
-      bullets.forEach(function (b, i) { b.setAttribute("aria-current", i === current); });
+  /* ---- C35: home slideshow (Georgi's idea). Slides 2+ load after the page has loaded; then the photo changes
+          every 6.5 seconds. It pauses while the mouse is over the top of the page or the tab is hidden, and never
+          moves by itself for visitors who turn off animations. The dots change the photo at any time. ---- */
+  var heroBox = document.querySelector(".hero-slides");
+  var heroDots = document.querySelector(".hero-dots");
+  var heroSlides = heroBox ? heroBox.querySelectorAll(".hero-slide") : [];
+  if (heroSlides.length > 1 && heroDots) {
+    var heroIndex = 0, heroTimer = null, heroPaused = false, heroLoaded = false;
+    var heroReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var loadSlides = function () {
+      if (heroLoaded) return;
+      heroLoaded = true;
+      heroBox.querySelectorAll("[data-srcset]").forEach(function (el) { el.setAttribute("srcset", el.getAttribute("data-srcset")); el.removeAttribute("data-srcset"); });
+      heroBox.querySelectorAll("img[data-src]").forEach(function (el) { el.setAttribute("src", el.getAttribute("data-src")); el.removeAttribute("data-src"); });
     };
-    slider.querySelector(".prev").addEventListener("click", function () { show(current - 1); });
-    slider.querySelector(".next").addEventListener("click", function () { show(current + 1); });
-    // Swipe on touch screens
-    var startX = null;
-    slider.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
-    slider.addEventListener("touchend", function (e) {
-      if (startX === null) return;
-      var dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
-      startX = null;
+    var heroButtons = [];
+    var heroShow = function (n, quiet) {
+      if (!quiet) loadSlides();
+      heroIndex = (n + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach(function (sl, i) { sl.classList.toggle("is-active", i === heroIndex); });
+      heroButtons.forEach(function (bt, i) { bt.setAttribute("aria-current", i === heroIndex ? "true" : "false"); });
+    };
+    var tick = function () {
+      if (heroPaused || document.hidden) return;
+      var next = heroSlides[(heroIndex + 1) % heroSlides.length].querySelector("img");
+      if (next && next.complete && next.naturalWidth) heroShow(heroIndex + 1);
+    };
+    var restart = function () { if (heroReduce) return; clearInterval(heroTimer); heroTimer = setInterval(tick, 6500); };
+    heroSlides.forEach(function (_, i) {
+      var bt = document.createElement("button");
+      bt.type = "button";
+      bt.setAttribute("aria-label", "Show photo " + (i + 1) + " of " + heroSlides.length);
+      bt.addEventListener("click", function () { heroShow(i); restart(); });
+      heroDots.appendChild(bt);
+      heroButtons.push(bt);
     });
-    show(0);
+    var heroSection = document.querySelector(".hero");
+    heroSection.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") heroPaused = true; });
+    heroSection.addEventListener("pointerleave", function () { heroPaused = false; });
+    // swipe on touch screens
+    var heroX = null;
+    heroSection.addEventListener("touchstart", function (e) { heroX = e.touches[0].clientX; }, { passive: true });
+    heroSection.addEventListener("touchend", function (e) {
+      if (heroX === null) return;
+      var dx = e.changedTouches[0].clientX - heroX;
+      if (Math.abs(dx) > 50) { heroShow(heroIndex + (dx < 0 ? 1 : -1)); restart(); }
+      heroX = null;
+    });
+    var startHero = function () { setTimeout(function () { loadSlides(); restart(); }, 1200); };
+    if (document.readyState === "complete") startHero(); else window.addEventListener("load", startHero);
+    heroShow(0, true);
   }
 
   /* ---- Car gallery (thumbnails switch the large photo) ---- */

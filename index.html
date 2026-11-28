@@ -76,12 +76,29 @@
 </header>
 <main id="content">
   <section class="hero">
-    <picture class="hero-media">
-      <source media="(max-width: 959px)" type="image/webp" srcset="assets/img/hero-mobile.webp">
-      <source media="(max-width: 959px)" srcset="assets/img/hero-mobile.jpg">
-      <source type="image/webp" srcset="assets/img/hero-1400.webp 1400w, assets/img/hero.webp 2400w" sizes="100vw">
-      <img src="assets/img/hero.jpg" srcset="assets/img/hero-1400.jpg 1400w, assets/img/hero.jpg 2400w" sizes="100vw" width="2400" height="1803" alt="Mercedes-Benz S-Class chauffeur car of VIP Transfer Sofia at sunset" fetchpriority="high" decoding="async">
-    </picture>
+    <!-- C35: slideshow (Georgi's idea). Slide 1 is the S-Class photo as before; slides 2-3 show the inside of the cars.
+         Slides 2-3 load after the page has loaded (data-srcset), so the first screen stays fast. Dots are built by main.js -->
+    <div class="hero-media hero-slides">
+      <picture class="hero-slide is-active">
+        <source media="(max-width: 959px)" type="image/webp" srcset="assets/img/hero-mobile.webp">
+        <source media="(max-width: 959px)" srcset="assets/img/hero-mobile.jpg">
+        <source type="image/webp" srcset="assets/img/hero-1400.webp 1400w, assets/img/hero.webp 2400w" sizes="100vw">
+        <img src="assets/img/hero.jpg" srcset="assets/img/hero-1400.jpg 1400w, assets/img/hero.jpg 2400w" sizes="100vw" width="2400" height="1803" alt="Mercedes-Benz S-Class chauffeur car of VIP Transfer Sofia at sunset" fetchpriority="high" decoding="async">
+      </picture>
+      <picture class="hero-slide">
+        <source media="(max-width: 959px)" type="image/webp" data-srcset="assets/img/hero-slide-2-mobile.webp">
+        <source media="(max-width: 959px)" data-srcset="assets/img/hero-slide-2-mobile.jpg">
+        <source type="image/webp" data-srcset="assets/img/hero-slide-2-1400.webp 1400w, assets/img/hero-slide-2.webp 2400w" sizes="100vw">
+        <img data-src="assets/img/hero-slide-2.jpg" data-srcset="assets/img/hero-slide-2-1400.jpg 1400w, assets/img/hero-slide-2.jpg 2400w" sizes="100vw" width="2400" height="1800" alt="Inside the Mercedes V class of VIP Transfer Sofia: leather rear seats" style="object-position: 80% 60%">
+      </picture>
+      <picture class="hero-slide">
+        <source media="(max-width: 959px)" type="image/webp" data-srcset="assets/img/hero-slide-3-mobile.webp">
+        <source media="(max-width: 959px)" data-srcset="assets/img/hero-slide-3-mobile.jpg">
+        <source type="image/webp" data-srcset="assets/img/hero-slide-3-1400.webp 1400w, assets/img/hero-slide-3.webp 1600w" sizes="100vw">
+        <img data-src="assets/img/hero-slide-3.jpg" data-srcset="assets/img/hero-slide-3-1400.jpg 1400w, assets/img/hero-slide-3.jpg 1600w" sizes="100vw" width="1600" height="739" alt="Inside the Mercedes E class of VIP Transfer Sofia: leather seats and ambient light" style="object-position: 0% 50%">
+      </picture>
+    </div>
+    <div class="hero-dots" role="group" aria-label="Choose the photo"></div>
     <div class="container">
       <div class="hero-text">
         <p class="eyebrow">Airport Transfer and Car Service</p>
