@@ -368,6 +368,17 @@ body.home .site-header:not(.is-fixed) .topbar { border-color: rgba(23, 23, 27, 0
 .title-divider::before, .title-divider::after { content: ""; width: 56px; height: 1px; background: var(--gold); }
 .title-divider svg { margin: 0 14px; width: 14px; height: 14px; fill: currentColor; }
 .title-caption { margin: 18px auto 0; max-width: 620px; font-size: 18px; color: var(--text); }
+/* C32: photo header on the transfer and service pages (full-width photo, dark overlay, title on top) */
+.page-title.has-photo { padding: calc(var(--header-h) + var(--topbar-h) + 120px) 0 110px; background: #16161a; border-bottom: 0; }
+.page-title.has-photo::before, .page-title.has-photo::after { display: none; }
+.page-title-media { position: absolute; inset: 0; z-index: 0; line-height: 0; }
+.page-title-media img { width: 100%; height: 100%; object-fit: cover; }
+.page-title-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 14, 18, 0.55) 0%, rgba(14, 14, 18, 0.38) 55%, rgba(14, 14, 18, 0.58) 100%); }
+.page-title.has-photo .container { z-index: 1; }
+.page-title.has-photo h1 { color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35); }
+.page-title.has-photo .title-divider { color: var(--gold-light); }
+.page-title.has-photo .title-divider::before, .page-title.has-photo .title-divider::after { background: var(--gold-light); }
+.page-title-cta { margin: 34px 0 0; }
 
 /* content split: photo + text */
 .page-photo { position: relative; }
@@ -659,6 +670,8 @@ html.js .reveal:nth-child(4) { transition-delay: 0.24s; }
   .band-parallax, .about-band { padding: 90px 0 80px; }
   .band-parallax .col-3-5, .about-band .col-3-5 { padding: 36px 30px; }
   .page-title { padding: calc(var(--header-h) + 54px) 0 50px; }
+  .page-title.has-photo { padding: calc(var(--header-h) + 70px) 0 64px; }
+  .page-title-cta { margin-top: 26px; }
   .page-photo::after { display: none; }
   .car-detail { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
