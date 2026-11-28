@@ -127,7 +127,7 @@ button { font: inherit; }
 .logo { display: flex; align-items: center; gap: 14px; line-height: 1.1; }
 .logo img { width: 50px; height: auto; transition: width 0.3s var(--ease); }
 .is-fixed .logo img { width: 44px; }
-.logo span { font: 500 14px var(--font-title); letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink); white-space: nowrap; line-height: 1.35; }
+.logo span { font: 500 14px var(--font-title); letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink); white-space: nowrap; line-height: 1.35; text-align: center; } /* C24: "Sofia" centred under "VIP Transfer" */
 .header-right { display: flex; align-items: center; gap: 10px; }
 
 .main-menu { display: flex; align-items: center; gap: 2px; }
