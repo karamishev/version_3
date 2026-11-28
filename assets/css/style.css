@@ -288,6 +288,24 @@ body.home .site-header:not(.is-fixed) .topbar { border-color: rgba(23, 23, 27, 0
 .car-thumb.is-cutout img { object-fit: contain; padding: 30px 26px; }
 .car-thumb.is-photo::after, .car-thumb.is-cutout::after { z-index: 1; }
 .car-grid li:hover .car-thumb.is-photo img { transform: scale(1.04); }
+/* C33: photo slider on the car cards (Georgi's idea): scroll-snap track, arrows on hover, gold "pill" for the current photo */
+.car-slider { position: relative; }
+.car-slides { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.car-slides::-webkit-scrollbar { display: none; }
+.car-slides img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; scroll-snap-stop: always; background: var(--cream); }
+.car-grid li:hover .car-slider .car-thumb.is-photo img { transform: none; }
+html:not(.js) .car-slides img + img { display: none; }
+.car-slider-btn { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; margin-top: -20px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: var(--ink); box-shadow: 0 6px 18px rgba(23, 23, 27, 0.22); cursor: pointer; opacity: 0; transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), background-color 0.25s var(--ease); }
+.car-slider-prev { left: 12px; }
+.car-slider-next { right: 12px; }
+.car-slider-btn svg { width: 18px; height: 18px; }
+.car-slider.is-ready:hover .car-slider-btn, .car-slider.is-ready .car-slider-btn:focus-visible { opacity: 1; }
+.car-slider-btn:hover { background: #fff; transform: scale(1.08); }
+.car-slider:not(.is-ready) .car-slider-btn, .car-slider:not(.is-ready) .car-slider-dots { display: none; }
+.car-slider-dots { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 2; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.car-slider-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: rgba(255, 255, 255, 0.75); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); cursor: pointer; pointer-events: auto; transition: width 0.3s var(--ease), background-color 0.3s var(--ease); }
+.car-slider-dots button[aria-current="true"] { width: 24px; background: #e3c77f; }
+@media (hover: none) { .car-slider.is-ready .car-slider-btn { opacity: 0.9; width: 34px; height: 34px; margin-top: -17px; } }
 .car-title { margin: 0; padding: 24px 26px 28px; text-align: center; font: 400 19px/1.3 var(--font-title); letter-spacing: 0.04em; }
 .car-title a { color: var(--ink); display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
 .car-title a::after { content: "View details"; font: 600 11px/1 var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-text); opacity: 0.85; transition: opacity 0.25s var(--ease), transform 0.25s var(--ease); }
