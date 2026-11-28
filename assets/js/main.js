@@ -155,20 +155,41 @@
     mark(0);
   });
 
-  /* ---- Scroll reveal: cards fade up once as they enter the viewport ---- */
+  /* ---- Scroll reveal (C34, Georgi's idea): titles, text, buttons and cards fade in and slide up one after another
+          as they come into view. Items that appear together are staggered by 0.1s (max 0.6s). Each item animates once,
+          then the helper classes are removed so hover effects keep their own speed. ---- */
+  // Keep these two lists in sync with the "C34" block in style.css (it hides the same items from the first paint)
+  var SPLIT = [".section-title", ".hero-text", ".page-title .container", ".page-text", ".car-detail-info", ".stunning-text",
+               ".band-parallax .col-3-5", ".about-band .col-3-5", ".booking-head", ".contact-grid > div"];
+  var EACH = [".trust-grid > div", ".features .col-4", ".contact-band .col-4", ".page-nav-inner > a", ".stunning-button"];
+  SPLIT.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (box) {
+      box.classList.remove("reveal");
+      Array.prototype.forEach.call(box.children, function (el) { el.classList.add("reveal"); });
+    });
+  });
+  EACH.forEach(function (sel) { document.querySelectorAll(sel).forEach(function (el) { el.classList.add("reveal"); }); });
+  // a revealed item inside another revealed item would animate twice: the inner one simply follows its parent
+  document.querySelectorAll(".reveal .reveal").forEach(function (el) { el.classList.remove("reveal"); el.classList.add("is-shown"); });
+
   var revealItems = document.querySelectorAll(".reveal");
-  if (revealItems.length) {
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) { entry.target.classList.add("in-view"); io.unobserve(entry.target); }
-        });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-      revealItems.forEach(function (el) { io.observe(el); });
-    } else {
-      revealItems.forEach(function (el) { el.classList.add("in-view"); });
-    }
+  var done = function (el) { el.classList.add("is-shown"); el.classList.remove("reveal", "in-view"); el.style.transitionDelay = ""; };
+  var showItem = function (el, delay) {
+    el.style.transitionDelay = delay ? delay + "s" : "";
+    el.classList.add("in-view");
+    setTimeout(function () { done(el); }, (delay + 0.9) * 1000);
+  };
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      var batch = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      batch.sort(function (a, b) { return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
+      batch.forEach(function (el, i) { io.unobserve(el); showItem(el, Math.min(i, 6) * 0.1); });
+    }, { rootMargin: "0px 0px -2% 0px", threshold: 0.01 });
+    revealItems.forEach(function (el) { io.observe(el); });
+  } else {
+    revealItems.forEach(done);
   }
+  window.vipReady = true; // the safety timer in each page's <head> shows everything if this script never runs
 
   /* ---- Booking form (book.html): sends to Web3Forms and shows the result without leaving the page.
           Without JavaScript the form still posts normally and Web3Forms shows its own thank-you page. ---- */

@@ -618,11 +618,17 @@ html:not(.js) .car-slides img + img { display: none; }
 .contact-bar { display: none; }
 
 /* ---------- Scroll reveal (only when JS is present) ---------- */
-html.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+/* C34: 0.8s fade and 30px slide, timing like zagrebchauffeurservice.com; the 0.1s steps between items are set in main.js */
+html.js .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
 html.js .reveal.in-view { opacity: 1; transform: none; }
-html.js .reveal:nth-child(2) { transition-delay: 0.08s; }
-html.js .reveal:nth-child(3) { transition-delay: 0.16s; }
-html.js .reveal:nth-child(4) { transition-delay: 0.24s; }
+/* Items that main.js turns into reveal items are hidden from the first paint, so nothing flashes before it fades in
+   (keep in sync with SPLIT and EACH in main.js) */
+@media (prefers-reduced-motion: no-preference) {
+  html.js :is(.section-title, .hero-text, .page-title .container, .page-text, .car-detail-info, .stunning-text, .band-parallax .col-3-5, .about-band .col-3-5, .booking-head, .contact-grid > div) > :not(.is-shown),
+  html.js :is(.trust-grid > div, .features .col-4, .contact-band .col-4, .page-nav-inner > a, .stunning-button):not(.is-shown) { opacity: 0; }
+  html.js :is(.section-title, .hero-text, .page-title .container, .page-text, .car-detail-info, .stunning-text, .band-parallax .col-3-5, .about-band .col-3-5, .booking-head, .contact-grid > div) > .reveal.in-view,
+  html.js :is(.trust-grid > div, .features .col-4, .contact-band .col-4, .page-nav-inner > a, .stunning-button).reveal.in-view { opacity: 1; }
+}
 
 /* ==========================================================================
    Responsive
