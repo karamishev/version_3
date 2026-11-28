@@ -254,6 +254,19 @@ body.home .site-header:not(.is-fixed) .topbar { border-color: rgba(23, 23, 27, 0
 .page-nav a > span { font: 300 22px/1.25 var(--font-title); color: var(--ink); transition: color 0.25s var(--ease); }
 .page-nav a:hover > span { color: var(--gold-text); }
 @media (max-width: 600px) { .page-nav a > span { font-size: 18px; } .page-nav small { font-size: 10.5px; letter-spacing: 0.16em; } }
+/* C30: car pages - previous car, "All Cars" in the middle, next car */
+.page-nav-inner.has-center { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.page-nav-inner.has-center .page-nav-next { grid-column: 3; justify-self: end; max-width: none; }
+.page-nav-inner.has-center .page-nav-prev { max-width: none; }
+.page-nav a.page-nav-all { grid-column: 2; flex-direction: row; align-items: center; gap: 10px; max-width: none; padding: 15px 28px; border: 1px solid rgba(23, 23, 27, 0.3); border-radius: 999px; font: 600 12px/1 var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.page-nav a.page-nav-all::before { content: ""; width: 14px; height: 14px; background: linear-gradient(currentColor, currentColor) 0 0 / 6px 6px no-repeat, linear-gradient(currentColor, currentColor) 8px 0 / 6px 6px no-repeat, linear-gradient(currentColor, currentColor) 0 8px / 6px 6px no-repeat, linear-gradient(currentColor, currentColor) 8px 8px / 6px 6px no-repeat; opacity: 0.8; }
+.page-nav a.page-nav-all:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+@media (max-width: 700px) {
+  .page-nav-inner.has-center { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+  .page-nav-inner.has-center .page-nav-all { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+  .page-nav-inner.has-center .page-nav-prev { grid-column: 1; grid-row: 2; }
+  .page-nav-inner.has-center .page-nav-next { grid-column: 2; grid-row: 2; }
+}
 
 /* ---------- Our Clients (Home, About Us): a text list of company names, no logos ---------- */
 .clients-section { background: var(--cream); border-top: 1px solid var(--line); scroll-margin-top: var(--header-h); }
