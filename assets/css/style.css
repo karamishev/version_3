@@ -239,6 +239,10 @@ body.home .site-header:not(.is-fixed) .topbar { border-color: rgba(23, 23, 27, 0
 .fleet-more { margin: 40px 0 0; text-align: center; }
 .fleet-more a { font: 600 12px/1.4 var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-text); border-bottom: 1px solid var(--gold-light); padding-bottom: 4px; }
 .fleet-more a:hover { border-color: var(--gold); }
+/* C29: small group labels above each row of cars on the home page */
+.fleet-group { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 26px; font: 600 11.5px/1 var(--font-body); letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-text); }
+.fleet-group::before, .fleet-group::after { content: ""; width: 28px; height: 1px; background: var(--gold); }
+.car-grid + .fleet-group { margin-top: 64px; }
 
 /* ---------- Previous / next strip at the bottom of the 6 transfer pages ---------- */
 .page-nav { border-top: 1px solid var(--line); background: var(--white); }
@@ -613,6 +617,7 @@ html.js .reveal:nth-child(4) { transition-delay: 0.24s; }
   .features { padding-bottom: 76px; }
   .page-title + .features { padding-top: 60px; }
   .section-title { margin-bottom: 44px; }
+  .car-grid + .fleet-group { margin-top: 48px; }
   .col-6, .col-8, .col-3-5 { grid-column: span 12; }
   .col-4, .col-3 { grid-column: span 6; }
   .car-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
