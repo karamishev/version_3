@@ -377,7 +377,7 @@ body.home .site-header:not(.is-fixed) .topbar { border-color: rgba(23, 23, 27, 0
 .car-specs svg { width: 22px; height: 22px; flex: none; color: var(--gold-deep); }
 .car-specs b { font: 400 22px/1 var(--font-title); color: var(--ink); margin-right: 2px; }
 .rate-unit { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-right: 10px; }
-.rate-note { font-size: 12px; color: var(--muted); }
+.rate-note { display: block; margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--muted); } /* C25/C26: the day-rate note is on its own line */
 .single-book-now { width: 100%; margin-top: 22px; padding: 18px 20px; }
 
 .gallery { margin-top: 10px; }
