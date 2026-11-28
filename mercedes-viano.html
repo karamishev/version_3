@@ -78,8 +78,21 @@
   <section class="section">
     <div class="container">
       <div class="car-detail">
-        <!-- TEMPORARY photo from Pavlina's document: replace with the real photo of our car before going live -->
-        <div class="car-detail-photo"><img src="assets/img/mercedes-viano.jpg" width="960" height="720" alt="Mercedes Viano"></div>
+        <!-- C31: Pavlina's own photos (number plates blurred) -->
+        <div class="car-detail-photo is-gallery">
+          <div class="gallery">
+          <div class="gallery-main">
+            <img class="is-active" src="assets/img/cars/viano-1.jpg" width="1028" height="770" alt="Mercedes Viano of VIP Transfer Sofia at the Alexander Nevsky Cathedral">
+            <img src="assets/img/cars/viano-2.jpg" width="1200" height="900" alt="Mercedes Viano rear seats" loading="lazy">
+            <img src="assets/img/cars/viano-3.jpg" width="1200" height="900" alt="Mercedes Viano leather seats" loading="lazy">
+          </div>
+          <div class="gallery-thumbs">
+            <button type="button" aria-label="Photo 1" aria-current="true"><img src="assets/img/cars/viano-1-t.jpg" width="300" height="225" alt="" loading="lazy"></button>
+            <button type="button" aria-label="Photo 2" aria-current="false"><img src="assets/img/cars/viano-2-t.jpg" width="300" height="225" alt="" loading="lazy"></button>
+            <button type="button" aria-label="Photo 3" aria-current="false"><img src="assets/img/cars/viano-3-t.jpg" width="300" height="225" alt="" loading="lazy"></button>
+          </div>
+          </div>
+        </div>
         <div class="car-detail-info">
           <h2>Mercedes Viano</h2>
           <p class="car-intro">Spacious van for families, groups and ski trips, with the same chauffeurs and the same service.</p>
@@ -106,7 +119,6 @@
           <a class="single-book-now" href="book.html?vehicle=viano">Book Now</a>
         </div>
       </div>
-      <!-- PLACEHOLDER: photo gallery goes here when Pavlina sends the real photos (same markup as mercedes-v-class.html) -->
     </div>
   </section>
   <!-- C30: previous / next car, and a link back to the Fleet page (Pavlina's reply to C22) -->
