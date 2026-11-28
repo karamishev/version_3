@@ -411,6 +411,23 @@ body.home .site-header:not(.is-fixed) .topbar { border-color: rgba(23, 23, 27, 0
 .route-table tbody th:not([colspan]) { font: 400 20px/1.3 var(--font-title); color: var(--ink); }
 .route-meta { display: block; margin-top: 6px; font: 400 13.5px/1.45 var(--font-body); color: var(--muted); }
 .route-table td { width: 1%; }
+/* C28: Sofia-Bansko / Sofia-Borovets: distance, travel time and prices */
+.route-box { max-width: 760px; margin: 0 auto; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-md); overflow: hidden; }
+.route-facts { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line-2); background: var(--white); }
+.route-facts::before { content: ""; grid-column: 1 / -1; height: 3px; background: var(--grad-gold); }
+.route-facts > div { padding: 26px 24px 28px; text-align: center; }
+.route-facts > div + div { border-left: 1px solid var(--line); }
+.route-facts span { display: block; margin-bottom: 10px; font: 600 11px/1 var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-text); }
+.route-facts strong { font: 300 28px/1.2 var(--font-title); color: var(--ink); }
+.route-box .price-table { min-width: 0; }
+.route-car-table td { text-align: right; width: 1%; }
+.route-car-table thead th:last-child { text-align: right; white-space: nowrap; }
+.price-table td.is-request { font: 400 17px/1.3 var(--font-body); color: var(--muted); }
+.price-table td.is-request::first-letter { color: inherit; font-weight: inherit; }
+.price-cta.route-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 44px; }
+.route-car-table tbody th, .route-car-table tbody th a { font: 400 20px/1.3 var(--font-title); color: var(--ink); }
+.route-car-table tbody th a:hover { color: var(--gold-text); }
+
 .route-table thead th:not(:first-child) { white-space: nowrap; }
 .route-table tbody tr:not(.price-group) th, .route-table tbody td { padding-top: 18px; padding-bottom: 18px; }
 .price-cta { text-align: center; margin: 0; }
@@ -646,6 +663,10 @@ html.js .reveal:nth-child(4) { transition-delay: 0.24s; }
   .price-table tbody tr.price-group th { padding-left: 18px; font-size: 10.5px; letter-spacing: 0.16em; }
   .route-table tbody th:not([colspan]) { font-size: 16px; }
   .route-meta { font-size: 12.5px; }
+  .route-facts strong { font-size: 22px; }
+  .route-facts > div { padding: 22px 14px 24px; }
+  .price-cta.route-cta a { flex: 1 1 100%; }
+  .route-car-table tbody th, .route-car-table tbody th a { font-size: 16px; }
   .footer-columns { grid-template-columns: 1fr; gap: 30px; }
   .copyright-inner { justify-content: center; text-align: center; }
   .gallery-thumbs { gap: 8px; }
