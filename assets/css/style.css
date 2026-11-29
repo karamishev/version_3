@@ -289,7 +289,7 @@ body.home .site-header:not(.is-fixed) .topbar { border-color: rgba(23, 23, 27, 0
 .car-thumb::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 64%; height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, rgba(199,162,79,0) 0%, var(--gold) 50%, rgba(199,162,79,0) 100%); }
 .car-thumb img { width: 100%; aspect-ratio: 600 / 343; object-fit: contain; transition: transform 0.6s var(--ease); }
 .car-grid li:hover .car-thumb img { transform: translateY(-4px) scale(1.03); }
-/* C31: real photos fill a 4:3 frame; the S class (still a studio cut-out, open question Q4) sits inside the same frame */
+/* C31: real photos fill a 4:3 frame. .is-cutout (a studio cut-out inside the same frame) is no longer used since the S class got real photos (C31 update) */
 .car-thumb.is-photo, .car-thumb.is-cutout { padding: 0; aspect-ratio: 4 / 3; overflow: hidden; }
 .car-thumb.is-photo img, .car-thumb.is-cutout img { width: 100%; height: 100%; aspect-ratio: auto; }
 .car-thumb.is-photo img { object-fit: cover; }
@@ -756,6 +756,8 @@ html.js .reveal.in-view { opacity: 1; transform: none; }
   .copyright-inner { justify-content: center; text-align: center; }
   .gallery-thumbs { gap: 8px; }
   .gallery-thumbs button { border-radius: 8px; }
+  /* C31 update: the S class has 9 photos; on phones its thumbnails go in rows of 5 so they stay big enough to tap */
+  .is-gallery .gallery-thumbs:has(button:nth-child(6)) { display: grid; grid-template-columns: repeat(5, 1fr); }
   .page-title h1 { letter-spacing: 0.04em; }
   .book-panel.is-form { padding: 38px 20px 32px; margin-left: 10px; margin-right: 10px; border-radius: 22px; }
   .booking-head { margin-bottom: 28px; }
