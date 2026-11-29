@@ -105,6 +105,7 @@
   /* ---- C33: photo slider on the car cards (Georgi's idea). Photo 2 loads when the card is near the screen,
           the rest on the first hover, touch or keyboard focus, so the page stays fast. ---- */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var autoSliders = []; // C38: cards with data-autoplay (Fleet page), run by the code after this block
   document.querySelectorAll(".car-slider").forEach(function (box) {
     var track = box.querySelector(".car-slides");
     var imgs = track ? track.querySelectorAll("img") : [];
@@ -133,11 +134,14 @@
       requestAnimationFrame(step);
       setTimeout(finish, dur + 150); // safety net if the browser pauses animation frames
     };
+    // Card widths are often fractional (e.g. 360.66 px). Round UP, so any sub-pixel rest falls on the right edge,
+    // where CSS clips 1 px (.car-slides clip-path): no hair-thin line of the neighbouring photo.
+    var slideX = function (i) { return Math.ceil(i * track.getBoundingClientRect().width); };
     var go = function (i) {
       loadAll();
       i = (i + imgs.length) % imgs.length;
       mark(i);
-      slideTo(i * track.clientWidth);
+      slideTo(slideX(i));
     };
     imgs.forEach(function (_, i) {
       var d = document.createElement("button");
@@ -150,6 +154,11 @@
     });
     box.querySelector(".car-slider-prev").addEventListener("click", function () { go(current - 1); });
     box.querySelector(".car-slider-next").addEventListener("click", function () { go(current + 1); });
+    var auto = { box: box, stopped: false, changes: 0, count: imgs.length, busy: false };
+    var stopAuto = function () { auto.stopped = true; };
+    box.querySelector(".car-slider-prev").addEventListener("click", stopAuto);
+    box.querySelector(".car-slider-next").addEventListener("click", stopAuto);
+    dots.forEach(function (d) { d.addEventListener("click", stopAuto); });
     var ticking = false;
     track.addEventListener("scroll", function () {
       if (ticking) return;
@@ -158,7 +167,8 @@
         ticking = false;
         if (track.style.scrollSnapType === "none") return; // our own animation is running
         var i = Math.round(track.scrollLeft / track.clientWidth);
-        if (i !== current && i >= 0 && i < imgs.length) { loadAll(); mark(i); }
+        if (auto.busy) return; // our own automatic change
+        if (i !== current && i >= 0 && i < imgs.length) { loadAll(); mark(i); stopAuto(); } // the visitor swiped
       });
     }, { passive: true });
     ["pointerenter", "touchstart", "focusin"].forEach(function (ev) { box.addEventListener(ev, loadAll, { once: true, passive: true }); });
@@ -172,7 +182,66 @@
     }
     box.classList.add("is-ready");
     mark(0);
+    if (!box.hasAttribute("data-autoplay")) return;
+    // Automatic change: the next photo fades in over the current one (and settles from 4% bigger to normal size),
+    // then the slider jumps to it underneath and the fading copy is removed. Never shows a photo that isn't loaded.
+    auto.isLoaded = function (i) { var im = imgs[i]; return !im.getAttribute("data-src") && im.complete && im.naturalWidth > 0; };
+    auto.preload = function (i) { load(imgs[i % imgs.length]); };
+    auto.next = function () {
+      var i = (current + 1) % imgs.length;
+      if (auto.busy || !auto.isLoaded(i)) { auto.preload(i); return; }
+      auto.busy = true;
+      var thumb = box.querySelector(".car-thumb");
+      var layer = document.createElement("img");
+      layer.className = "car-fade"; layer.alt = ""; layer.src = imgs[i].currentSrc || imgs[i].src;
+      thumb.appendChild(layer);
+      layer.getBoundingClientRect(); // start the transition from the hidden state
+      layer.classList.add("is-in");
+      setTimeout(function () {
+        track.style.scrollSnapType = ""; track.scrollLeft = slideX(i); // same order as slideTo (C33)
+        mark(i);
+        auto.changes++;
+        if (auto.changes >= 2 * auto.count) auto.stopped = true; // two rounds, ends on the first photo
+        auto.preload(i + 1);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { layer.remove(); auto.busy = false; }); });
+      }, 1500);
+    };
+    autoSliders.push(auto);
   });
+
+  /* ---- C38: Fleet cards change photo by themselves. The cards of one row change together, left to right
+          0.25 s apart, then rest. First change 4 s after the row appears, then every 6 s. Pauses while the mouse is
+          over the row, while the row is off screen or the tab is hidden; a card stops for good when the visitor uses its
+          arrows, dots or swipes, and after two rounds. No automatic change with "reduce motion". ---- */
+  if (!reduceMotion && autoSliders.length && "IntersectionObserver" in window) {
+    var rows = [];
+    autoSliders.forEach(function (a) {
+      var grid = a.box.closest(".car-grid");
+      var row = rows.filter(function (r) { return r.grid === grid; })[0];
+      if (!row) { row = { grid: grid, items: [], visible: false, hover: false, timer: 0, started: false }; rows.push(row); }
+      row.items.push(a);
+    });
+    rows.forEach(function (row) {
+      var tick = function () {
+        var live = row.items.filter(function (a) { return !a.stopped; });
+        if (!live.length) return; // every card has finished
+        if (row.visible && !row.hover && !document.hidden) {
+          live.forEach(function (a, k) { setTimeout(function () { if (!a.stopped && !row.hover) a.next(); }, k * 250); });
+        }
+        row.timer = setTimeout(tick, 6000);
+      };
+      row.grid.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") row.hover = true; });
+      row.grid.addEventListener("pointerleave", function () { row.hover = false; });
+      new IntersectionObserver(function (entries) {
+        row.visible = entries[0].isIntersecting;
+        if (row.visible && !row.started) {
+          row.started = true;
+          row.items.forEach(function (a) { a.preload(1); });
+          row.timer = setTimeout(tick, 4800); // the fade-in of the cards takes about 0.8 s, then 4 s to look
+        }
+      }, { threshold: 0.35 }).observe(row.grid);
+    });
+  }
 
   /* ---- Scroll reveal (C34, Georgi's idea): titles, text, buttons and cards fade in and slide up one after another
           as they come into view. Items that appear together are staggered by 0.1s (max 0.6s). Each item animates once,

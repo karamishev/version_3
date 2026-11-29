@@ -302,8 +302,12 @@ body.home .site-header:not(.is-fixed) .topbar { border-color: rgba(23, 23, 27, 0
 .car-slider { position: relative; }
 .car-slides { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .car-slides::-webkit-scrollbar { display: none; }
+.car-slides { clip-path: inset(0 1px 0 0); } /* C38: hides the sub-pixel edge of the next photo (see slideX in main.js) */
 .car-slides img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; scroll-snap-stop: always; background: var(--cream); }
 .car-grid li:hover .car-slider .car-thumb.is-photo img { transform: none; }
+/* C38: automatic photo change on the Fleet cards: the next photo fades in (1 s) and settles from 4% bigger to normal (1.5 s) */
+.car-thumb .car-fade, .car-grid li:hover .car-slider .car-thumb.is-photo img.car-fade { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); pointer-events: none; transition: opacity 1s ease-in-out, transform 1.5s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.car-grid li .car-thumb .car-fade.is-in, .car-grid li:hover .car-slider .car-thumb.is-photo img.car-fade.is-in { opacity: 1; transform: scale(1); }
 html:not(.js) .car-slides img + img { display: none; }
 .car-slider-btn { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; margin-top: -20px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: var(--ink); box-shadow: 0 6px 18px rgba(23, 23, 27, 0.22); cursor: pointer; opacity: 0; transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), background-color 0.25s var(--ease); }
 .car-slider-prev { left: 12px; }
