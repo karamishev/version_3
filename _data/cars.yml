@@ -170,12 +170,12 @@ viano:  # Mercedes Viano
       height: 900
 espace:  # Renault Espace
   fleet:
-    - photo: "/assets/img/renault-espace.jpg"
+    - photo: "/assets/img/cars/renault-espace.jpg"
       text: "Renault Espace"
       width: 400
       height: 225
   page:
-    - photo: "/assets/img/renault-espace.jpg"
+    - photo: "/assets/img/cars/renault-espace.jpg"
       text: "Renault Espace"
       width: 400
       height: 225
