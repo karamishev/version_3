@@ -1,6 +1,6 @@
 cars:
   v_class:
-    per_hour: 1140
+    per_hour: 40
     per_day: 280
     airport: 70
   e_class:
