@@ -1,0 +1,217 @@
+# C41: car photos. Pavlina changes them in Pages CMS (settings in .pages.yml).
+# fleet = the photos on the car's card on the Fleet page (the first one shows first; 2 or more = photo slider).
+# page = the photos on the car's own page (2 or more = gallery). small = the small photo under the big one
+# (if empty, the big photo is used). width / height = size in pixels (optional, hidden in Pages CMS).
+v_class:  # Mercedes V class
+  fleet:
+    - photo: "/assets/img/cars/v-class-1-m.jpg"
+      text: "Mercedes V class of VIP Transfer Sofia at a hotel entrance"
+      width: 800
+      height: 600
+    - photo: "/assets/img/cars/v-class-2-m.jpg"
+      text: "Mercedes V class at the Alexander Nevsky Cathedral in Sofia"
+      width: 800
+      height: 600
+    - photo: "/assets/img/cars/v-class-3-m.jpg"
+      text: "Mercedes V class at a hotel entrance in the evening"
+      width: 800
+      height: 600
+  page:
+    - photo: "/assets/img/cars/v-class-1.jpg"
+      small: "/assets/img/cars/v-class-1-t.jpg"
+      text: "Mercedes V class of VIP Transfer Sofia at a hotel entrance"
+      width: 1195
+      height: 896
+    - photo: "/assets/img/cars/v-class-2.jpg"
+      small: "/assets/img/cars/v-class-2-t.jpg"
+      text: "Mercedes V class at the Alexander Nevsky Cathedral in Sofia"
+      width: 1195
+      height: 896
+    - photo: "/assets/img/cars/v-class-3.jpg"
+      small: "/assets/img/cars/v-class-3-t.jpg"
+      text: "Mercedes V class at a hotel entrance in the evening"
+      width: 1195
+      height: 896
+    - photo: "/assets/img/cars/v-class-4.jpg"
+      small: "/assets/img/cars/v-class-4-t.jpg"
+      text: "Inside the Mercedes V class: leather seats facing each other"
+      width: 1200
+      height: 900
+    - photo: "/assets/img/cars/v-class-5.jpg"
+      small: "/assets/img/cars/v-class-5-t.jpg"
+      text: "Mercedes V class rear bench seat"
+      width: 1200
+      height: 900
+e_class:  # Mercedes E class
+  fleet:
+    - photo: "/assets/img/cars/e-class-1-m.jpg"
+      text: "Mercedes E class of VIP Transfer Sofia"
+      width: 800
+      height: 600
+    - photo: "/assets/img/cars/e-class-2-m.jpg"
+      text: "Mercedes E class in front of the National Gallery in Sofia"
+      width: 800
+      height: 600
+    - photo: "/assets/img/cars/e-class-4-m.jpg"
+      text: "Mercedes E class on a mountain road"
+      width: 800
+      height: 600
+  page:
+    - photo: "/assets/img/cars/e-class-1.jpg"
+      small: "/assets/img/cars/e-class-1-t.jpg"
+      text: "Mercedes E class of VIP Transfer Sofia"
+      width: 986
+      height: 739
+    - photo: "/assets/img/cars/e-class-2.jpg"
+      small: "/assets/img/cars/e-class-2-t.jpg"
+      text: "Mercedes E class in front of the National Gallery in Sofia"
+      width: 1200
+      height: 900
+    - photo: "/assets/img/cars/e-class-3.jpg"
+      small: "/assets/img/cars/e-class-3-t.jpg"
+      text: "Inside the Mercedes E class: leather seats and ambient light"
+      width: 986
+      height: 739
+    - photo: "/assets/img/cars/e-class-4.jpg"
+      small: "/assets/img/cars/e-class-4-t.jpg"
+      text: "Mercedes E class on a mountain road"
+      width: 1200
+      height: 900
+    - photo: "/assets/img/cars/e-class-5.jpg"
+      small: "/assets/img/cars/e-class-5-t.jpg"
+      text: "Mercedes E class rear seats"
+      width: 1024
+      height: 768
+s_class:  # Mercedes S class
+  fleet:
+    - photo: "/assets/img/cars/s-class-1-m.jpg"
+      text: "Mercedes S class of VIP Transfer Sofia"
+      width: 800
+      height: 600
+    - photo: "/assets/img/cars/s-class-3-m.jpg"
+      text: "Mercedes-Maybach of VIP Transfer Sofia"
+      width: 800
+      height: 600
+    - photo: "/assets/img/cars/s-class-5-m.jpg"
+      text: "Mercedes SUV of VIP Transfer Sofia"
+      width: 800
+      height: 600
+    - photo: "/assets/img/cars/s-class-9-m.jpg"
+      text: "Black Mercedes S class in Sofia"
+      width: 800
+      height: 600
+  page:
+    - photo: "/assets/img/cars/s-class-1.jpg"
+      small: "/assets/img/cars/s-class-1-t.jpg"
+      text: "Mercedes S class of VIP Transfer Sofia"
+      width: 1200
+      height: 900
+    - photo: "/assets/img/cars/s-class-2.jpg"
+      small: "/assets/img/cars/s-class-2-t.jpg"
+      text: "Mercedes S class rear seats with screens and ambient light"
+      width: 1200
+      height: 900
+    - photo: "/assets/img/cars/s-class-3.jpg"
+      small: "/assets/img/cars/s-class-3-t.jpg"
+      text: "Mercedes-Maybach of VIP Transfer Sofia"
+      width: 828
+      height: 621
+    - photo: "/assets/img/cars/s-class-4.jpg"
+      small: "/assets/img/cars/s-class-4-t.jpg"
+      text: "Inside the Mercedes-Maybach: rear seats and ambient light"
+      width: 828
+      height: 621
+    - photo: "/assets/img/cars/s-class-5.jpg"
+      small: "/assets/img/cars/s-class-5-t.jpg"
+      text: "Mercedes SUV of VIP Transfer Sofia"
+      width: 1200
+      height: 900
+    - photo: "/assets/img/cars/s-class-6.jpg"
+      small: "/assets/img/cars/s-class-6-t.jpg"
+      text: "Inside the Mercedes SUV: leather seats and ambient light"
+      width: 1200
+      height: 900
+    - photo: "/assets/img/cars/s-class-7.jpg"
+      small: "/assets/img/cars/s-class-7-t.jpg"
+      text: "Mercedes S class rear seats and panoramic roof"
+      width: 1200
+      height: 900
+    - photo: "/assets/img/cars/s-class-8.jpg"
+      small: "/assets/img/cars/s-class-8-t.jpg"
+      text: "Mercedes S class front seats and dashboard"
+      width: 1200
+      height: 900
+    - photo: "/assets/img/cars/s-class-9.jpg"
+      small: "/assets/img/cars/s-class-9-t.jpg"
+      text: "Black Mercedes S class in Sofia"
+      width: 1200
+      height: 900
+viano:  # Mercedes Viano
+  fleet:
+    - photo: "/assets/img/cars/viano-1-m.jpg"
+      text: "Mercedes Viano of VIP Transfer Sofia at the Alexander Nevsky Cathedral"
+      width: 800
+      height: 600
+  page:
+    - photo: "/assets/img/cars/viano-1.jpg"
+      small: "/assets/img/cars/viano-1-t.jpg"
+      text: "Mercedes Viano of VIP Transfer Sofia at the Alexander Nevsky Cathedral"
+      width: 1028
+      height: 770
+    - photo: "/assets/img/cars/viano-2.jpg"
+      small: "/assets/img/cars/viano-2-t.jpg"
+      text: "Mercedes Viano rear seats"
+      width: 1200
+      height: 900
+    - photo: "/assets/img/cars/viano-3.jpg"
+      small: "/assets/img/cars/viano-3-t.jpg"
+      text: "Mercedes Viano leather seats"
+      width: 1200
+      height: 900
+espace:  # Renault Espace
+  fleet:
+    - photo: "/assets/img/renault-espace.jpg"
+      text: "Renault Espace"
+      width: 400
+      height: 225
+  page:
+    - photo: "/assets/img/renault-espace.jpg"
+      text: "Renault Espace"
+      width: 400
+      height: 225
+citroen:  # Citroen C4 Grand Picasso
+  fleet:
+    - photo: "/assets/img/cars/citroen-1-m.jpg"
+      text: "Citroen C4 Grand Picasso of VIP Transfer Sofia, front view"
+      width: 800
+      height: 600
+    - photo: "/assets/img/cars/citroen-2-m.jpg"
+      text: "Citroen C4 Grand Picasso, rear view"
+      width: 800
+      height: 600
+  page:
+    - photo: "/assets/img/cars/citroen-1.jpg"
+      small: "/assets/img/cars/citroen-1-t.jpg"
+      text: "Citroen C4 Grand Picasso of VIP Transfer Sofia, front view"
+      width: 856
+      height: 642
+    - photo: "/assets/img/cars/citroen-2.jpg"
+      small: "/assets/img/cars/citroen-2-t.jpg"
+      text: "Citroen C4 Grand Picasso, rear view"
+      width: 1024
+      height: 768
+    - photo: "/assets/img/cars/citroen-3.jpg"
+      small: "/assets/img/cars/citroen-3-t.jpg"
+      text: "Citroen C4 Grand Picasso rear seats"
+      width: 1024
+      height: 768
+    - photo: "/assets/img/cars/citroen-4.jpg"
+      small: "/assets/img/cars/citroen-4-t.jpg"
+      text: "Citroen C4 Grand Picasso front seats"
+      width: 1024
+      height: 768
+    - photo: "/assets/img/cars/citroen-5.jpg"
+      small: "/assets/img/cars/citroen-5-t.jpg"
+      text: "Citroen C4 Grand Picasso dashboard"
+      width: 1024
+      height: 768

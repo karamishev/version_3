@@ -1,3 +1,7 @@
+---
+# C41: GitHub Pages (Jekyll) fills in the prices and car photos from the _data folder
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -120,9 +124,9 @@
         </div>
         <table class="price-table route-car-table">
           <thead><tr><th scope="col">Car</th><th scope="col">Price per car</th></tr></thead>
-          <tbody>
-          <tr><th scope="row"><a href="mercedes-viano.html">Mercedes Viano</a></th><td>€130</td></tr>
-          <tr><th scope="row"><a href="mercedes-v-class.html">Mercedes V class</a></th><td>€180</td></tr>
+          <tbody>{% for g in site.data.prices.routes %}{% for r in g.routes %}{% if r.id == "borovets" %}{% assign route = r %}{% endif %}{% endfor %}{% endfor %}
+          <tr><th scope="row"><a href="mercedes-viano.html">Mercedes Viano</a></th><td>€{{ route.viano }}</td></tr>
+          <tr><th scope="row"><a href="mercedes-v-class.html">Mercedes V class</a></th><td>€{{ route.v_class }}</td></tr>
           <tr><th scope="row">Mercedes E class and S class</th><td class="is-request">On request</td></tr>
           </tbody>
         </table>

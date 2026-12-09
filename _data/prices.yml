@@ -1,0 +1,131 @@
+# C41: all prices of the site, in euro. Pavlina changes them in Pages CMS (settings in .pages.yml).
+# cars = Prices page table + each car's page. routes = "Transfers from Sofia" on the Prices page;
+# the routes with an id (bansko, borovets) also show on their own pages. Numbers only, no € sign.
+cars:
+  v_class:  # Mercedes V class
+    per_hour: 40
+    per_day: 280
+    airport: 70
+  e_class:  # Mercedes E class
+    per_hour: 50
+    per_day: 300
+    airport: 70
+  s_class:  # Mercedes S class
+    per_hour: 130
+    per_day: 600
+    airport: 150
+  viano:  # Mercedes Viano
+    per_hour: 35
+    per_day: 240
+    airport: 60
+  espace:  # Renault Espace
+    per_hour: 25
+    per_day: 130
+    airport: 35
+  citroen:  # Citroen C4 Grand Picasso
+    per_hour: 25
+    per_day: 130
+    airport: 35
+routes:
+  - group: "Ski resorts and mountains"
+    routes:
+      - route: "Sofia – Bansko"
+        id: bansko
+        details: "160 km · about 2 hours"
+        viano: 180
+        v_class: 220
+      - route: "Sofia – Borovets"
+        id: borovets
+        details: "70 km · about 1 hour 15 minutes"
+        viano: 130
+        v_class: 180
+      - route: "Sofia – Pamporovo"
+        details: "240 km · about 3 hours 30 minutes"
+        viano: 360
+        v_class: 400
+      - route: "Rila Monastery, there and back"
+        details: "Full day · 130 km and about 1 hour 50 minutes each way"
+        viano: 230
+        v_class: 250
+      - route: "Seven Rila Lakes (Panichishte chair lift), there and back"
+        details: "Full day · 110 km and about 1 hour 50 minutes each way"
+        viano: 230
+        v_class: 250
+  - group: "Cities and spa towns"
+    routes:
+      - route: "Sofia – Plovdiv"
+        details: "150 km · about 1 hour 50 minutes"
+        viano: 190
+        v_class: 220
+      - route: "Sofia – Pravets"
+        details: "70 km · about 1 hour"
+        viano: 130
+        v_class: 150
+      - route: "Sofia – Sapareva Banya"
+        details: "70 km · about 1 hour"
+        viano: 130
+        v_class: 150
+      - route: "Sofia – Velingrad"
+        details: "140 km · about 2 hours"
+        viano: 180
+        v_class: 200
+      - route: "Sofia – Pavel Banya"
+        details: "220 km · about 2 hours 20 minutes"
+        viano: 250
+        v_class: 280
+  - group: "Black Sea coast"
+    routes:
+      - route: "Sofia – Burgas"
+        details: "380 km · about 3 hours 50 minutes"
+        viano: 380
+        v_class: 410
+      - route: "Sofia – Nessebar"
+        details: "410 km · about 4 hours 20 minutes"
+        viano: 400
+        v_class: 430
+      - route: "Sofia – Sunny Beach"
+        details: "415 km · about 4 hours 20 minutes"
+        viano: 400
+        v_class: 430
+      - route: "Sofia – Sveti Vlas"
+        details: "420 km · about 4 hours 30 minutes"
+        viano: 400
+        v_class: 430
+      - route: "Sofia – Varna"
+        details: "440 km · about 5 hours 10 minutes"
+        viano: 450
+        v_class: 480
+      - route: "Sofia – Golden Sands"
+        details: "460 km · about 5 hours 20 minutes"
+        viano: 460
+        v_class: 500
+      - route: "Sofia – Albena"
+        details: "470 km · about 5 hours 30 minutes"
+        viano: 460
+        v_class: 500
+  - group: "Neighbouring countries"
+    routes:
+      - route: "Sofia – Nis, Serbia"
+        details: "170 km · about 2 hours 20 minutes"
+        viano: 330
+        v_class: 360
+      - route: "Sofia – Belgrade, Serbia"
+        details: "400 km · about 4 hours 50 minutes"
+        viano: 490
+        v_class: 550
+      - route: "Sofia – Skopje, North Macedonia"
+        details: "240 km · about 3 hours 30 minutes"
+        viano: 360
+        v_class: 400
+      - route: "Sofia – Thessaloniki, Greece"
+        details: "320 km · about 3 hours 40 minutes"
+        viano: 370
+        v_class: 410
+      - route: "Sofia – Bucharest, Romania"
+        details: "410 km · about 5 hours 30 minutes"
+        viano: 480
+        v_class: 510
+      - route: "Sofia – Istanbul Airport, Turkey"
+        details: "540 km · about 6 hours"
+        viano: 790
+        v_class: 840

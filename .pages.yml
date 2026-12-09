@@ -1,0 +1,553 @@
+# C41: Pages CMS settings (app.pagescms.org): the forms Pavlina uses to change the prices and the car photos.
+# Each Save goes straight to the live site (GitHub Pages rebuilds it, about 1 minute).
+# New photos are uploaded to assets/img/cars. width/height are hidden: they keep the sizes of the current photos.
+media:
+  input: "assets/img/cars"
+  output: "/assets/img/cars"
+  extensions:
+    - "jpg"
+    - "jpeg"
+    - "png"
+    - "webp"
+settings:
+  content:
+    merge: true
+content:
+  - name: "prices"
+    label: "Prices"
+    type: "file"
+    path: "_data/prices.yml"
+    fields:
+      - name: "cars"
+        label: "Car prices"
+        description: "Shown on the Prices page and on each car's own page. In euro, numbers only."
+        type: "object"
+        fields:
+          - name: "v_class"
+            label: "Mercedes V class"
+            type: "object"
+            fields:
+              - name: "per_hour"
+                label: "Per hour (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+              - name: "per_day"
+                label: "Per day (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+              - name: "airport"
+                label: "Airport transfer (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+          - name: "e_class"
+            label: "Mercedes E class"
+            type: "object"
+            fields:
+              - name: "per_hour"
+                label: "Per hour (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+              - name: "per_day"
+                label: "Per day (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+              - name: "airport"
+                label: "Airport transfer (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+          - name: "s_class"
+            label: "Mercedes S class"
+            type: "object"
+            fields:
+              - name: "per_hour"
+                label: "Per hour (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+              - name: "per_day"
+                label: "Per day (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+              - name: "airport"
+                label: "Airport transfer (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+          - name: "viano"
+            label: "Mercedes Viano"
+            type: "object"
+            fields:
+              - name: "per_hour"
+                label: "Per hour (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+              - name: "per_day"
+                label: "Per day (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+              - name: "airport"
+                label: "Airport transfer (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+          - name: "espace"
+            label: "Renault Espace"
+            type: "object"
+            fields:
+              - name: "per_hour"
+                label: "Per hour (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+              - name: "per_day"
+                label: "Per day (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+              - name: "airport"
+                label: "Airport transfer (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+          - name: "citroen"
+            label: "Citroen C4 Grand Picasso"
+            type: "object"
+            fields:
+              - name: "per_hour"
+                label: "Per hour (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+              - name: "per_day"
+                label: "Per day (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+              - name: "airport"
+                label: "Airport transfer (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+      - name: "routes"
+        label: "Transfers from Sofia"
+        description: "The routes table on the Prices page. Sofia – Bansko and Sofia – Borovets also show on their own pages."
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{group}"
+        fields:
+          - name: "group"
+            label: "Group heading"
+            type: "string"
+            required: true
+          - name: "routes"
+            label: "Routes"
+            type: "object"
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{route}"
+            fields:
+              - name: "route"
+                label: "Route"
+                type: "string"
+                required: true
+              - name: "id"
+                type: "string"
+                hidden: true
+              - name: "details"
+                label: "Distance and travel time"
+                type: "string"
+              - name: "viano"
+                label: "Mercedes Viano (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+              - name: "v_class"
+                label: "Mercedes V class (€)"
+                type: "number"
+                required: true
+                options:
+                  min: 0
+  - name: "photos"
+    label: "Car photos"
+    type: "file"
+    path: "_data/cars.yml"
+    fields:
+      - name: "v_class"
+        label: "Mercedes V class"
+        type: "object"
+        fields:
+          - name: "fleet"
+            label: "Photos on the Fleet page"
+            description: "The first photo shows first. With 2 or more photos, the card changes photo by itself."
+            type: "object"
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{text}"
+            fields:
+              - name: "photo"
+                label: "Photo"
+                type: "image"
+                required: true
+              - name: "text"
+                label: "Short description of the photo"
+                description: "For Google and for people who cannot see the photo, e.g. Mercedes V class at the airport."
+                type: "string"
+                required: true
+              - name: "width"
+                type: "number"
+                hidden: true
+              - name: "height"
+                type: "number"
+                hidden: true
+          - name: "page"
+            label: "Photos on the car's own page"
+            description: "With 2 or more photos, the page shows a gallery with small photos under the big one."
+            type: "object"
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{text}"
+            fields:
+              - name: "photo"
+                label: "Photo"
+                type: "image"
+                required: true
+              - name: "small"
+                label: "Small photo (optional)"
+                description: "The small photo in the row under the big one. If you change the big photo, delete the small one here (the big one is then used) or upload a small copy."
+                type: "image"
+              - name: "text"
+                label: "Short description of the photo"
+                description: "For Google and for people who cannot see the photo, e.g. Mercedes V class at the airport."
+                type: "string"
+                required: true
+              - name: "width"
+                type: "number"
+                hidden: true
+              - name: "height"
+                type: "number"
+                hidden: true
+      - name: "e_class"
+        label: "Mercedes E class"
+        type: "object"
+        fields:
+          - name: "fleet"
+            label: "Photos on the Fleet page"
+            description: "The first photo shows first. With 2 or more photos, the card changes photo by itself."
+            type: "object"
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{text}"
+            fields:
+              - name: "photo"
+                label: "Photo"
+                type: "image"
+                required: true
+              - name: "text"
+                label: "Short description of the photo"
+                description: "For Google and for people who cannot see the photo, e.g. Mercedes V class at the airport."
+                type: "string"
+                required: true
+              - name: "width"
+                type: "number"
+                hidden: true
+              - name: "height"
+                type: "number"
+                hidden: true
+          - name: "page"
+            label: "Photos on the car's own page"
+            description: "With 2 or more photos, the page shows a gallery with small photos under the big one."
+            type: "object"
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{text}"
+            fields:
+              - name: "photo"
+                label: "Photo"
+                type: "image"
+                required: true
+              - name: "small"
+                label: "Small photo (optional)"
+                description: "The small photo in the row under the big one. If you change the big photo, delete the small one here (the big one is then used) or upload a small copy."
+                type: "image"
+              - name: "text"
+                label: "Short description of the photo"
+                description: "For Google and for people who cannot see the photo, e.g. Mercedes V class at the airport."
+                type: "string"
+                required: true
+              - name: "width"
+                type: "number"
+                hidden: true
+              - name: "height"
+                type: "number"
+                hidden: true
+      - name: "s_class"
+        label: "Mercedes S class"
+        type: "object"
+        fields:
+          - name: "fleet"
+            label: "Photos on the Fleet page"
+            description: "The first photo shows first. With 2 or more photos, the card changes photo by itself."
+            type: "object"
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{text}"
+            fields:
+              - name: "photo"
+                label: "Photo"
+                type: "image"
+                required: true
+              - name: "text"
+                label: "Short description of the photo"
+                description: "For Google and for people who cannot see the photo, e.g. Mercedes V class at the airport."
+                type: "string"
+                required: true
+              - name: "width"
+                type: "number"
+                hidden: true
+              - name: "height"
+                type: "number"
+                hidden: true
+          - name: "page"
+            label: "Photos on the car's own page"
+            description: "With 2 or more photos, the page shows a gallery with small photos under the big one."
+            type: "object"
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{text}"
+            fields:
+              - name: "photo"
+                label: "Photo"
+                type: "image"
+                required: true
+              - name: "small"
+                label: "Small photo (optional)"
+                description: "The small photo in the row under the big one. If you change the big photo, delete the small one here (the big one is then used) or upload a small copy."
+                type: "image"
+              - name: "text"
+                label: "Short description of the photo"
+                description: "For Google and for people who cannot see the photo, e.g. Mercedes V class at the airport."
+                type: "string"
+                required: true
+              - name: "width"
+                type: "number"
+                hidden: true
+              - name: "height"
+                type: "number"
+                hidden: true
+      - name: "viano"
+        label: "Mercedes Viano"
+        type: "object"
+        fields:
+          - name: "fleet"
+            label: "Photos on the Fleet page"
+            description: "The first photo shows first. With 2 or more photos, the card changes photo by itself."
+            type: "object"
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{text}"
+            fields:
+              - name: "photo"
+                label: "Photo"
+                type: "image"
+                required: true
+              - name: "text"
+                label: "Short description of the photo"
+                description: "For Google and for people who cannot see the photo, e.g. Mercedes V class at the airport."
+                type: "string"
+                required: true
+              - name: "width"
+                type: "number"
+                hidden: true
+              - name: "height"
+                type: "number"
+                hidden: true
+          - name: "page"
+            label: "Photos on the car's own page"
+            description: "With 2 or more photos, the page shows a gallery with small photos under the big one."
+            type: "object"
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{text}"
+            fields:
+              - name: "photo"
+                label: "Photo"
+                type: "image"
+                required: true
+              - name: "small"
+                label: "Small photo (optional)"
+                description: "The small photo in the row under the big one. If you change the big photo, delete the small one here (the big one is then used) or upload a small copy."
+                type: "image"
+              - name: "text"
+                label: "Short description of the photo"
+                description: "For Google and for people who cannot see the photo, e.g. Mercedes V class at the airport."
+                type: "string"
+                required: true
+              - name: "width"
+                type: "number"
+                hidden: true
+              - name: "height"
+                type: "number"
+                hidden: true
+      - name: "espace"
+        label: "Renault Espace"
+        type: "object"
+        fields:
+          - name: "fleet"
+            label: "Photos on the Fleet page"
+            description: "The first photo shows first. With 2 or more photos, the card changes photo by itself."
+            type: "object"
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{text}"
+            fields:
+              - name: "photo"
+                label: "Photo"
+                type: "image"
+                required: true
+              - name: "text"
+                label: "Short description of the photo"
+                description: "For Google and for people who cannot see the photo, e.g. Mercedes V class at the airport."
+                type: "string"
+                required: true
+              - name: "width"
+                type: "number"
+                hidden: true
+              - name: "height"
+                type: "number"
+                hidden: true
+          - name: "page"
+            label: "Photos on the car's own page"
+            description: "With 2 or more photos, the page shows a gallery with small photos under the big one."
+            type: "object"
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{text}"
+            fields:
+              - name: "photo"
+                label: "Photo"
+                type: "image"
+                required: true
+              - name: "small"
+                label: "Small photo (optional)"
+                description: "The small photo in the row under the big one. If you change the big photo, delete the small one here (the big one is then used) or upload a small copy."
+                type: "image"
+              - name: "text"
+                label: "Short description of the photo"
+                description: "For Google and for people who cannot see the photo, e.g. Mercedes V class at the airport."
+                type: "string"
+                required: true
+              - name: "width"
+                type: "number"
+                hidden: true
+              - name: "height"
+                type: "number"
+                hidden: true
+      - name: "citroen"
+        label: "Citroen C4 Grand Picasso"
+        type: "object"
+        fields:
+          - name: "fleet"
+            label: "Photos on the Fleet page"
+            description: "The first photo shows first. With 2 or more photos, the card changes photo by itself."
+            type: "object"
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{text}"
+            fields:
+              - name: "photo"
+                label: "Photo"
+                type: "image"
+                required: true
+              - name: "text"
+                label: "Short description of the photo"
+                description: "For Google and for people who cannot see the photo, e.g. Mercedes V class at the airport."
+                type: "string"
+                required: true
+              - name: "width"
+                type: "number"
+                hidden: true
+              - name: "height"
+                type: "number"
+                hidden: true
+          - name: "page"
+            label: "Photos on the car's own page"
+            description: "With 2 or more photos, the page shows a gallery with small photos under the big one."
+            type: "object"
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{text}"
+            fields:
+              - name: "photo"
+                label: "Photo"
+                type: "image"
+                required: true
+              - name: "small"
+                label: "Small photo (optional)"
+                description: "The small photo in the row under the big one. If you change the big photo, delete the small one here (the big one is then used) or upload a small copy."
+                type: "image"
+              - name: "text"
+                label: "Short description of the photo"
+                description: "For Google and for people who cannot see the photo, e.g. Mercedes V class at the airport."
+                type: "string"
+                required: true
+              - name: "width"
+                type: "number"
+                hidden: true
+              - name: "height"
+                type: "number"
+                hidden: true

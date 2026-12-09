@@ -1,3 +1,7 @@
+---
+# C41: GitHub Pages (Jekyll) fills in the prices and car photos from the _data folder
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -90,13 +94,13 @@
         <thead><tr><th scope="col">Vehicle</th><th scope="col">Per hour</th><th scope="col">Per day*</th><th scope="col">Airport transfer</th></tr></thead>
         <tbody>
         <tr class="price-group"><th scope="rowgroup" colspan="4">Executive cars</th></tr>
-        <tr><th scope="row"><a href="mercedes-v-class.html">Mercedes V class</a></th><td>€40</td><td>€280</td><td>€70</td></tr>
-        <tr><th scope="row"><a href="mercedes-e-class.html">Mercedes E class</a></th><td>€50</td><td>€300</td><td>€70</td></tr>
-        <tr><th scope="row"><a href="mercedes-s-class-w220.html">Mercedes S class</a></th><td>€130</td><td>€600</td><td>€150</td></tr>
+        <tr><th scope="row"><a href="mercedes-v-class.html">Mercedes V class</a></th><td>€{{ site.data.prices.cars.v_class.per_hour }}</td><td>€{{ site.data.prices.cars.v_class.per_day }}</td><td>€{{ site.data.prices.cars.v_class.airport }}</td></tr>
+        <tr><th scope="row"><a href="mercedes-e-class.html">Mercedes E class</a></th><td>€{{ site.data.prices.cars.e_class.per_hour }}</td><td>€{{ site.data.prices.cars.e_class.per_day }}</td><td>€{{ site.data.prices.cars.e_class.airport }}</td></tr>
+        <tr><th scope="row"><a href="mercedes-s-class-w220.html">Mercedes S class</a></th><td>€{{ site.data.prices.cars.s_class.per_hour }}</td><td>€{{ site.data.prices.cars.s_class.per_day }}</td><td>€{{ site.data.prices.cars.s_class.airport }}</td></tr>
         <tr class="price-group"><th scope="rowgroup" colspan="4">Family &amp; group vans</th></tr>
-        <tr><th scope="row"><a href="mercedes-viano.html">Mercedes Viano</a></th><td>€35</td><td>€240</td><td>€60</td></tr>
-        <tr><th scope="row"><a href="renault-espace.html">Renault Espace</a></th><td>€25</td><td>€130</td><td>€35</td></tr>
-        <tr><th scope="row"><a href="citroen-c4-grand-picasso.html">Citroen C4 Grand Picasso</a></th><td>€25</td><td>€130</td><td>€35</td></tr>
+        <tr><th scope="row"><a href="mercedes-viano.html">Mercedes Viano</a></th><td>€{{ site.data.prices.cars.viano.per_hour }}</td><td>€{{ site.data.prices.cars.viano.per_day }}</td><td>€{{ site.data.prices.cars.viano.airport }}</td></tr>
+        <tr><th scope="row"><a href="renault-espace.html">Renault Espace</a></th><td>€{{ site.data.prices.cars.espace.per_hour }}</td><td>€{{ site.data.prices.cars.espace.per_day }}</td><td>€{{ site.data.prices.cars.espace.airport }}</td></tr>
+        <tr><th scope="row"><a href="citroen-c4-grand-picasso.html">Citroen C4 Grand Picasso</a></th><td>€{{ site.data.prices.cars.citroen.per_hour }}</td><td>€{{ site.data.prices.cars.citroen.per_day }}</td><td>€{{ site.data.prices.cars.citroen.airport }}</td></tr>
         </tbody>
       </table>
       </div>
@@ -110,34 +114,9 @@
       <div class="table-wrap reveal">
       <table class="price-table route-table">
         <thead><tr><th scope="col">Route</th><th scope="col"><span class="sm-hide">Mercedes </span>Viano</th><th scope="col"><span class="sm-hide">Mercedes </span>V class</th></tr></thead>
-        <tbody>
-        <tr class="price-group"><th scope="rowgroup" colspan="3">Ski resorts and mountains</th></tr>
-        <tr><th scope="row">Sofia – Bansko<span class="route-meta">160 km · about 2 hours</span></th><td>€180</td><td>€220</td></tr>
-        <tr><th scope="row">Sofia – Borovets<span class="route-meta">70 km · about 1 hour 15 minutes</span></th><td>€130</td><td>€180</td></tr>
-        <tr><th scope="row">Sofia – Pamporovo<span class="route-meta">240 km · about 3 hours 30 minutes</span></th><td>€360</td><td>€400</td></tr>
-        <tr><th scope="row">Rila Monastery, there and back<span class="route-meta">Full day · 130 km and about 1 hour 50 minutes each way</span></th><td>€230</td><td>€250</td></tr>
-        <tr><th scope="row">Seven Rila Lakes (Panichishte chair lift), there and back<span class="route-meta">Full day · 110 km and about 1 hour 50 minutes each way</span></th><td>€230</td><td>€250</td></tr>
-        <tr class="price-group"><th scope="rowgroup" colspan="3">Cities and spa towns</th></tr>
-        <tr><th scope="row">Sofia – Plovdiv<span class="route-meta">150 km · about 1 hour 50 minutes</span></th><td>€190</td><td>€220</td></tr>
-        <tr><th scope="row">Sofia – Pravets<span class="route-meta">70 km · about 1 hour</span></th><td>€130</td><td>€150</td></tr>
-        <tr><th scope="row">Sofia – Sapareva Banya<span class="route-meta">70 km · about 1 hour</span></th><td>€130</td><td>€150</td></tr>
-        <tr><th scope="row">Sofia – Velingrad<span class="route-meta">140 km · about 2 hours</span></th><td>€180</td><td>€200</td></tr>
-        <tr><th scope="row">Sofia – Pavel Banya<span class="route-meta">220 km · about 2 hours 20 minutes</span></th><td>€250</td><td>€280</td></tr>
-        <tr class="price-group"><th scope="rowgroup" colspan="3">Black Sea coast</th></tr>
-        <tr><th scope="row">Sofia – Burgas<span class="route-meta">380 km · about 3 hours 50 minutes</span></th><td>€380</td><td>€410</td></tr>
-        <tr><th scope="row">Sofia – Nessebar<span class="route-meta">410 km · about 4 hours 20 minutes</span></th><td>€400</td><td>€430</td></tr>
-        <tr><th scope="row">Sofia – Sunny Beach<span class="route-meta">415 km · about 4 hours 20 minutes</span></th><td>€400</td><td>€430</td></tr>
-        <tr><th scope="row">Sofia – Sveti Vlas<span class="route-meta">420 km · about 4 hours 30 minutes</span></th><td>€400</td><td>€430</td></tr>
-        <tr><th scope="row">Sofia – Varna<span class="route-meta">440 km · about 5 hours 10 minutes</span></th><td>€450</td><td>€480</td></tr>
-        <tr><th scope="row">Sofia – Golden Sands<span class="route-meta">460 km · about 5 hours 20 minutes</span></th><td>€460</td><td>€500</td></tr>
-        <tr><th scope="row">Sofia – Albena<span class="route-meta">470 km · about 5 hours 30 minutes</span></th><td>€460</td><td>€500</td></tr>
-        <tr class="price-group"><th scope="rowgroup" colspan="3">Neighbouring countries</th></tr>
-        <tr><th scope="row">Sofia – Nis, Serbia<span class="route-meta">170 km · about 2 hours 20 minutes</span></th><td>€330</td><td>€360</td></tr>
-        <tr><th scope="row">Sofia – Belgrade, Serbia<span class="route-meta">400 km · about 4 hours 50 minutes</span></th><td>€490</td><td>€550</td></tr>
-        <tr><th scope="row">Sofia – Skopje, North Macedonia<span class="route-meta">240 km · about 3 hours 30 minutes</span></th><td>€360</td><td>€400</td></tr>
-        <tr><th scope="row">Sofia – Thessaloniki, Greece<span class="route-meta">320 km · about 3 hours 40 minutes</span></th><td>€370</td><td>€410</td></tr>
-        <tr><th scope="row">Sofia – Bucharest, Romania<span class="route-meta">410 km · about 5 hours 30 minutes</span></th><td>€480</td><td>€510</td></tr>
-        <tr><th scope="row">Sofia – Istanbul Airport, Turkey<span class="route-meta">540 km · about 6 hours</span></th><td>€790</td><td>€840</td></tr>
+        <tbody>{% for g in site.data.prices.routes %}
+        <tr class="price-group"><th scope="rowgroup" colspan="3">{{ g.group | escape }}</th></tr>{% for r in g.routes %}
+        <tr><th scope="row">{{ r.route | escape }}{% if r.details %}<span class="route-meta">{{ r.details | escape }}</span>{% endif %}</th><td>€{{ r.viano }}</td><td>€{{ r.v_class }}</td></tr>{% endfor %}{% endfor %}
         </tbody>
       </table>
       </div>

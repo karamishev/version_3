@@ -1,3 +1,7 @@
+---
+# C41: GitHub Pages (Jekyll) fills in the prices and car photos from the _data folder
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -79,24 +83,16 @@
     <div class="container">
       <div class="car-detail">
         <!-- C31: Pavlina's own photos (number plates blurred) -->
-        <div class="car-detail-photo is-gallery">
+        {% assign photos = site.data.cars.e_class.page %}{% if photos.size > 1 %}<div class="car-detail-photo is-gallery">
           <div class="gallery">
-          <div class="gallery-main">
-            <img class="is-active" src="assets/img/cars/e-class-1.jpg" width="986" height="739" alt="Mercedes E class of VIP Transfer Sofia">
-            <img src="assets/img/cars/e-class-2.jpg" width="1200" height="900" alt="Mercedes E class in front of the National Gallery in Sofia" loading="lazy">
-            <img src="assets/img/cars/e-class-3.jpg" width="986" height="739" alt="Inside the Mercedes E class: leather seats and ambient light" loading="lazy">
-            <img src="assets/img/cars/e-class-4.jpg" width="1200" height="900" alt="Mercedes E class on a mountain road" loading="lazy">
-            <img src="assets/img/cars/e-class-5.jpg" width="1024" height="768" alt="Mercedes E class rear seats" loading="lazy">
+          <div class="gallery-main">{% for p in photos %}
+            <img {% if forloop.first %}class="is-active" {% endif %}src="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>{% endfor %}
           </div>
-          <div class="gallery-thumbs">
-            <button type="button" aria-label="Photo 1" aria-current="true"><img src="assets/img/cars/e-class-1-t.jpg" width="300" height="225" alt="" loading="lazy"></button>
-            <button type="button" aria-label="Photo 2" aria-current="false"><img src="assets/img/cars/e-class-2-t.jpg" width="300" height="225" alt="" loading="lazy"></button>
-            <button type="button" aria-label="Photo 3" aria-current="false"><img src="assets/img/cars/e-class-3-t.jpg" width="300" height="225" alt="" loading="lazy"></button>
-            <button type="button" aria-label="Photo 4" aria-current="false"><img src="assets/img/cars/e-class-4-t.jpg" width="300" height="225" alt="" loading="lazy"></button>
-            <button type="button" aria-label="Photo 5" aria-current="false"><img src="assets/img/cars/e-class-5-t.jpg" width="300" height="225" alt="" loading="lazy"></button>
+          <div class="gallery-thumbs">{% for p in photos %}
+            <button type="button" aria-label="Photo {{ forloop.index }}" aria-current="{{ forloop.first }}"><img src="{% if p.small %}{{ p.small }}{% else %}{{ p.photo }}{% endif %}" width="300" height="225" alt="" loading="lazy"></button>{% endfor %}
           </div>
           </div>
-        </div>
+        </div>{% else %}{% for p in photos %}<div class="car-detail-photo"><img src="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}"></div>{% endfor %}{% endif %}
         <div class="car-detail-info">
           <h2>Mercedes E class</h2>
           <!-- Seats & luggage: confirmed by Pavlina (P03 and her reply to C10-C12). C26: new prices from her reply, 26 Nov 2026 -->
@@ -108,15 +104,15 @@
           </ul>
           <div class="car-rate">
             <img src="assets/img/rate-hour.png" width="28" height="28" alt="">
-            <div><div class="rate-head">Per Hour Rate</div><span class="rate-price">€50</span><span class="rate-unit">/ Hour</span></div>
+            <div><div class="rate-head">Per Hour Rate</div><span class="rate-price">€{{ site.data.prices.cars.e_class.per_hour }}</span><span class="rate-unit">/ Hour</span></div>
           </div>
           <div class="car-rate">
             <img src="assets/img/rate-day.png" width="28" height="27" alt="">
-            <div><div class="rate-head">Per Day Rate</div><span class="rate-price">€300</span><span class="rate-unit">/ Day</span><span class="rate-note">Up to 8 hours of service and 100 km</span></div>
+            <div><div class="rate-head">Per Day Rate</div><span class="rate-price">€{{ site.data.prices.cars.e_class.per_day }}</span><span class="rate-unit">/ Day</span><span class="rate-note">Up to 8 hours of service and 100 km</span></div>
           </div>
           <div class="car-rate">
             <img src="assets/img/rate-airport.png" width="28" height="28" alt="">
-            <div><div class="rate-head">Airport Transfer</div><span class="rate-price">€70</span></div>
+            <div><div class="rate-head">Airport Transfer</div><span class="rate-price">€{{ site.data.prices.cars.e_class.airport }}</span></div>
           </div>
           <a class="single-book-now" href="book.html?vehicle=e-class">Book Now</a>
         </div>

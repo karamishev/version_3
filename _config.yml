@@ -1,0 +1,5 @@
+# C41: GitHub Pages builds this site with Jekyll.
+# Pages that start with a "---" block (prices.html, fleet.html, the 6 car pages, the Bansko and Borovets pages)
+# take their prices and car photos from _data/prices.yml and _data/cars.yml. All other files are copied as they are.
+# Pavlina edits the two data files in Pages CMS (see .pages.yml).
+title: VIP Transfer Sofia

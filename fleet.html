@@ -1,3 +1,7 @@
+---
+# C41: GitHub Pages (Jekyll) fills in the prices and car photos from the _data folder
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,25 +88,28 @@
       <p class="fleet-group reveal">Executive Cars</p>
       <!-- C38 (Georgi's idea): Fleet cards show only outside photos and change by themselves (data-autoplay, see main.js). C33: photo slider on each card (Georgi's idea): arrows, dots, swipe on phones. Photos 2+ load on first use (data-src) -->
       <ul class="car-grid">
-        <li class="reveal">
+        <li class="reveal">{% assign photos = site.data.cars.v_class.fleet %}{% if photos.size > 1 %}
           <div class="car-slider" data-autoplay>
-            <a class="car-thumb is-photo" href="mercedes-v-class.html"><span class="car-slides"><img src="assets/img/cars/v-class-1-m.jpg" width="800" height="600" alt="Mercedes V class of VIP Transfer Sofia at a hotel entrance" loading="lazy"><img data-src="assets/img/cars/v-class-2-m.jpg" width="800" height="600" alt="Mercedes V class at the Alexander Nevsky Cathedral in Sofia"><img data-src="assets/img/cars/v-class-3-m.jpg" width="800" height="600" alt="Mercedes V class at a hotel entrance in the evening"></span></a>
+            <a class="car-thumb is-photo" href="mercedes-v-class.html"><span class="car-slides">{% for p in photos %}<img {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}"{% if forloop.first %} loading="lazy"{% endif %}>{% endfor %}</span></a>
             <button class="car-slider-btn car-slider-prev" type="button" aria-label="Previous photo of the Mercedes V class"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="car-slider-btn car-slider-next" type="button" aria-label="Next photo of the Mercedes V class"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-slider-dots"></div>
-          </div>
+          </div>{% else %}{% for p in photos %}
+          <a class="car-thumb is-photo" href="mercedes-v-class.html"><img src="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}" loading="lazy"></a>{% endfor %}{% endif %}
           <h3 class="car-title"><a href="mercedes-v-class.html">Mercedes V class</a></h3>
         </li>
-        <li class="reveal">
+        <li class="reveal">{% assign photos = site.data.cars.s_class.fleet %}{% if photos.size > 1 %}
           <div class="car-slider" data-autoplay>
-            <a class="car-thumb is-photo" href="mercedes-s-class-w220.html"><span class="car-slides"><img src="assets/img/cars/s-class-1-m.jpg" width="800" height="600" alt="Mercedes S class of VIP Transfer Sofia" loading="lazy"><img data-src="assets/img/cars/s-class-3-m.jpg" width="800" height="600" alt="Mercedes-Maybach of VIP Transfer Sofia"><img data-src="assets/img/cars/s-class-5-m.jpg" width="800" height="600" alt="Mercedes SUV of VIP Transfer Sofia"><img data-src="assets/img/cars/s-class-9-m.jpg" width="800" height="600" alt="Black Mercedes S class in Sofia"></span></a>
+            <a class="car-thumb is-photo" href="mercedes-s-class-w220.html"><span class="car-slides">{% for p in photos %}<img {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}"{% if forloop.first %} loading="lazy"{% endif %}>{% endfor %}</span></a>
             <button class="car-slider-btn car-slider-prev" type="button" aria-label="Previous photo of the Mercedes S class"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="car-slider-btn car-slider-next" type="button" aria-label="Next photo of the Mercedes S class"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-slider-dots"></div>
-          </div>
+          </div>{% else %}{% for p in photos %}
+          <a class="car-thumb is-photo" href="mercedes-s-class-w220.html"><img src="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}" loading="lazy"></a>{% endfor %}{% endif %}
           <h3 class="car-title"><a href="mercedes-s-class-w220.html">Mercedes S class</a></h3>
         </li>
-        <li class="reveal">
+        <li class="reveal">{% assign photos = site.data.cars.e_class.fleet %}{% if photos.size > 1 %}
           <div class="car-slider" data-autoplay>
-            <a class="car-thumb is-photo" href="mercedes-e-class.html"><span class="car-slides"><img src="assets/img/cars/e-class-1-m.jpg" width="800" height="600" alt="Mercedes E class of VIP Transfer Sofia" loading="lazy"><img data-src="assets/img/cars/e-class-2-m.jpg" width="800" height="600" alt="Mercedes E class in front of the National Gallery in Sofia"><img data-src="assets/img/cars/e-class-4-m.jpg" width="800" height="600" alt="Mercedes E class on a mountain road"></span></a>
+            <a class="car-thumb is-photo" href="mercedes-e-class.html"><span class="car-slides">{% for p in photos %}<img {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}"{% if forloop.first %} loading="lazy"{% endif %}>{% endfor %}</span></a>
             <button class="car-slider-btn car-slider-prev" type="button" aria-label="Previous photo of the Mercedes E class"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="car-slider-btn car-slider-next" type="button" aria-label="Next photo of the Mercedes E class"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-slider-dots"></div>
-          </div>
+          </div>{% else %}{% for p in photos %}
+          <a class="car-thumb is-photo" href="mercedes-e-class.html"><img src="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}" loading="lazy"></a>{% endfor %}{% endif %}
           <h3 class="car-title"><a href="mercedes-e-class.html">Mercedes E class</a></h3>
         </li>
       </ul>
@@ -114,19 +121,28 @@
       <p class="fleet-note reveal">Spacious vans for families, groups and ski trips, with the same chauffeurs and the same service.</p>
       <!-- C31: real photos of our cars (plates blurred). Renault Espace: still the temporary photo (open question Q10) -->
       <ul class="car-grid">
-        <li class="reveal">
-          <a class="car-thumb is-photo" href="mercedes-viano.html"><img src="assets/img/cars/viano-1-m.jpg" width="800" height="600" alt="Mercedes Viano of VIP Transfer Sofia at the Alexander Nevsky Cathedral" loading="lazy"></a>
+        <li class="reveal">{% assign photos = site.data.cars.viano.fleet %}{% if photos.size > 1 %}
+          <div class="car-slider" data-autoplay>
+            <a class="car-thumb is-photo" href="mercedes-viano.html"><span class="car-slides">{% for p in photos %}<img {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}"{% if forloop.first %} loading="lazy"{% endif %}>{% endfor %}</span></a>
+            <button class="car-slider-btn car-slider-prev" type="button" aria-label="Previous photo of the Mercedes Viano"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="car-slider-btn car-slider-next" type="button" aria-label="Next photo of the Mercedes Viano"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-slider-dots"></div>
+          </div>{% else %}{% for p in photos %}
+          <a class="car-thumb is-photo" href="mercedes-viano.html"><img src="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}" loading="lazy"></a>{% endfor %}{% endif %}
           <h3 class="car-title"><a href="mercedes-viano.html">Mercedes Viano</a></h3>
         </li>
-        <li class="reveal">
-          <a class="car-thumb is-photo" href="renault-espace.html"><img src="assets/img/renault-espace.jpg" width="400" height="225" alt="Renault Espace" loading="lazy"></a>
+        <li class="reveal">{% assign photos = site.data.cars.espace.fleet %}{% if photos.size > 1 %}
+          <div class="car-slider" data-autoplay>
+            <a class="car-thumb is-photo" href="renault-espace.html"><span class="car-slides">{% for p in photos %}<img {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}"{% if forloop.first %} loading="lazy"{% endif %}>{% endfor %}</span></a>
+            <button class="car-slider-btn car-slider-prev" type="button" aria-label="Previous photo of the Renault Espace"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="car-slider-btn car-slider-next" type="button" aria-label="Next photo of the Renault Espace"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-slider-dots"></div>
+          </div>{% else %}{% for p in photos %}
+          <a class="car-thumb is-photo" href="renault-espace.html"><img src="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}" loading="lazy"></a>{% endfor %}{% endif %}
           <h3 class="car-title"><a href="renault-espace.html">Renault Espace</a></h3>
         </li>
-        <li class="reveal">
+        <li class="reveal">{% assign photos = site.data.cars.citroen.fleet %}{% if photos.size > 1 %}
           <div class="car-slider" data-autoplay>
-            <a class="car-thumb is-photo" href="citroen-c4-grand-picasso.html"><span class="car-slides"><img src="assets/img/cars/citroen-1-m.jpg" width="800" height="600" alt="Citroen C4 Grand Picasso of VIP Transfer Sofia, front view" loading="lazy"><img data-src="assets/img/cars/citroen-2-m.jpg" width="800" height="600" alt="Citroen C4 Grand Picasso, rear view"></span></a>
+            <a class="car-thumb is-photo" href="citroen-c4-grand-picasso.html"><span class="car-slides">{% for p in photos %}<img {% if forloop.first %}src{% else %}data-src{% endif %}="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}"{% if forloop.first %} loading="lazy"{% endif %}>{% endfor %}</span></a>
             <button class="car-slider-btn car-slider-prev" type="button" aria-label="Previous photo of the Citroen C4 Grand Picasso"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="car-slider-btn car-slider-next" type="button" aria-label="Next photo of the Citroen C4 Grand Picasso"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="car-slider-dots"></div>
-          </div>
+          </div>{% else %}{% for p in photos %}
+          <a class="car-thumb is-photo" href="citroen-c4-grand-picasso.html"><img src="{{ p.photo }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.text | escape }}" loading="lazy"></a>{% endfor %}{% endif %}
           <h3 class="car-title"><a href="citroen-c4-grand-picasso.html">Citroen C4 Grand Picasso</a></h3>
         </li>
       </ul>
